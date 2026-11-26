@@ -1,23 +1,21 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { Eye, EyeOff, Mail, Phone, ArrowRight } from "lucide-react";
+import { Eye, EyeOff, ArrowRight } from "lucide-react";
 import AuthLayout from "./AuthLayout";
 import { account, OAuthProvider } from "@/lib/appwrite";
-import { sendPhoneOTP, SignIn, IsAdmin } from "@/lib/auth";
+import { SignIn, IsAdmin } from "@/lib/auth";
 import useAuth from "@/stores/authStore";
 
 export default function SignInPage() {
   const navigate = useNavigate();
   const {fetchCurrentUser} = useAuth();
-  const [method, setMethod] = useState("email");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const [form, setForm] = useState({
     email: "",
-    phone: "",
     password: "",
   });
 
@@ -26,61 +24,46 @@ export default function SignInPage() {
     setError("");
   }
 
-  async function handleSubmit(event) {
-    event.preventDefault();
-    setError("");
+ async function handleSubmit(event) {
+  event.preventDefault();
+  setError("");
 
-    if (method === "phone" && form.phone.trim()) {
-        try {
-            setLoading(true)
-            const userId = await sendPhoneOTP(form.phone.trim())
-            navigate(`/verify-phone?userId=${userId}`)
-        } catch (error) {
-            console.log(error);
-        }finally{
-            setLoading(false)
-        }
-    //   setError(
-    //     "Phone verification is not connected yet. Please use email or Google sign-in."
-    //   );
-
-      return;
-    }
-
-    if (!form.email.trim()) {
-      setError("Please enter your email address.");
-      return;
-    }
-
-    if (!form.password) {
-      setError("Please enter your password.");
-      return;
-    }
-
-    setLoading(true);
-
-    try {
-      const result = await SignIn({
-        email: form.email.trim(),
-        password: form.password,
-      });
-
-      if (result.error) {
-        setError(result.message || "Unable to sign in. Please try again.");
-        return;
-      }
-      await fetchCurrentUser();
-      const isAdmin = await IsAdmin();
-      navigate(isAdmin ? "/admin" : "/account", {
-        replace: true,
-      });
-    } catch (err) {
-      console.error("Sign-in error:", err);
-      setError("Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+  if (!form.email.trim()) {
+    setError("Please enter your email address.");
+    return;
   }
+
+  if (!form.password) {
+    setError("Please enter your password.");
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    const result = await SignIn({
+      email: form.email.trim(),
+      password: form.password,
+    });
+
+    if (result.error) {
+      setError(result.message || "Unable to sign in. Please try again.");
+      return;
+    }
+
+    await fetchCurrentUser();
+    const isAdmin = await IsAdmin();
+
+    navigate(isAdmin ? "/admin" : "/account", {
+      replace: true,
+    });
+  } catch (err) {
+    console.error("Sign-in error:", err);
+    setError("Something went wrong. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+}
 
   
 async function handleGoogleSignIn() {
@@ -139,42 +122,9 @@ async function handleGoogleSignIn() {
           <div className="h-px flex-1 bg-slate-200" />
         </div>
 
-        <div className="mb-5 grid grid-cols-2 rounded-xl bg-slate-100 p-1">
-          <button
-            type="button"
-            onClick={() => {
-              setMethod("email");
-              setError("");
-            }}
-            className={`flex h-10 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition ${
-              method === "email"
-                ? "bg-white text-[#155EEF] shadow-sm"
-                : "text-slate-500"
-            }`}
-          >
-            <Mail className="size-4" />
-            Email
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMethod("phone");
-              setError("");
-            }}
-            className={`flex h-10 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition ${
-              method === "phone"
-                ? "bg-white text-[#155EEF] shadow-sm"
-                : "text-slate-500"
-            }`}
-          >
-            <Phone className="size-4" />
-            Phone
-          </button>
-        </div>
+       
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {method === "email" ? (
             <>
               <div>
                 <label
@@ -239,30 +189,6 @@ async function handleGoogleSignIn() {
                 </div>
               </div>
             </>
-          ) : (
-            <div>
-              <label
-                htmlFor="signin-phone"
-                className="mb-2 block text-sm font-semibold text-slate-700"
-              >
-                Phone number
-              </label>
-              <input
-                id="signin-phone"
-                name="phone"
-                type="tel"
-                autoComplete="tel"
-                value={form.phone}
-                onChange={updateField}
-                placeholder="+234 801 234 5678"
-                required
-                className="h-12 w-full rounded-xl border border-slate-300 px-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#155EEF] focus:ring-4 focus:ring-blue-100"
-              />
-              <p className="mt-2 text-xs leading-5 text-slate-500">
-                Phone sign-in requires SMS verification to be configured.
-              </p>
-            </div>
-          )}
 
           {error && (
             <p
