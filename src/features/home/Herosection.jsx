@@ -27,33 +27,22 @@ export default function Herosection() {
           </p>
 
           {/* Shopping actions */}
-          <div className="mt-4 flex flex-col gap-2 min-[400px]:flex-row sm:mt-8 sm:gap-3">
-            <Button
-              asChild
-              size="lg"
-              className="h-auto min-h-9 rounded-lg bg-[#155EEF] px-2 py-2 text-[10px] text-white hover:bg-[#1048C7] sm:h-11 sm:px-5 sm:text-sm"
-            >
-             <Link
-               to="/categories"
-               className="inline-flex !flex-row !flex-nowrap items-center justify-center gap-1.5  px-3 py-2 text-xs font-semibold text-white sm:text-sm"
-             >
-               <span className="inline-block whitespace-nowrap">Start Shopping</span>
-               <ArrowRight
-                 className="!block !h-4 !w-4 shrink-0"
-                 aria-hidden="true"
-               />
-             </Link>
-            </Button>
+<div className="mt-4 flex flex-col gap-2 sm:mt-8 sm:flex-row sm:gap-3">
+  <Link
+    to="/categories"
+    className="inline-flex h-9 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#155EEF] px-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#1048C7] sm:h-11 sm:w-auto sm:px-5 sm:text-sm"
+  >
+    Start Shopping
+    <ArrowRight className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
+  </Link>
 
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="h-auto min-h-9 rounded-lg border-blue-200 bg-white px-2 py-2 text-[10px] text-[#1048C7] hover:bg-blue-50 sm:h-11 sm:px-5 sm:text-sm"
-            >
-              <Link to="/category/fashion">Explore fashion</Link>
-            </Button>
-          </div>
+  <Link
+    to="/category/fashion"
+    className="inline-flex h-9 w-full items-center justify-center whitespace-nowrap rounded-lg border border-blue-200 bg-white px-3 text-[11px] font-semibold text-[#1048C7] transition-colors hover:bg-blue-50 sm:h-11 sm:w-auto sm:px-5 sm:text-sm"
+  >
+    Explore fashion
+  </Link>
+</div>
 
           {/* Trust points */}
           <div className="mt-4 flex flex-col gap-2 text-[9px] font-medium text-slate-600 min-[400px]:flex-row min-[400px]:flex-wrap sm:mt-7 sm:gap-x-5 sm:gap-y-3 sm:text-sm">
