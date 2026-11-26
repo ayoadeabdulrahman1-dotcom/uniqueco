@@ -119,7 +119,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-gray-200 bg-white">
       <div className="mx-auto max-w-7xl px-3 sm:px-6">
         {/* Main header */}
-        <div className="flex h-16 items-center gap-2 sm:gap-3">
+        <div className="flex h-16 items-center gap-3">
           {/* UNIQUECO logo */}
           <Link
             to="/"
@@ -132,6 +132,10 @@ export function Navbar() {
               UNIQUECO
             </span> */}
           </Link>
+          {/* Mobile search */}
+             <div className="min-w-0 flex-1 md:hidden">
+               {searchBar}
+             </div>
 
           {/* Desktop search */}
           <div className="mx-4 hidden min-w-0 flex-1 md:block">
@@ -209,8 +213,7 @@ export function Navbar() {
           </div>
         </div>  
 
-        {/* Mobile search: no hamburger or sidebar */}
-        <div className="pb-3 md:hidden">{searchBar}</div>
+        
       </div>
 
       {/* Desktop navigation remains unchanged */}
