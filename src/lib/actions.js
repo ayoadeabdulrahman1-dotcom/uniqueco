@@ -545,7 +545,7 @@ export async function getCustomerOrders(customerId) {
     const response = await databases.listDocuments(databaseId, orderTblId, [
       Query.equal("customerId", customerId),
       Query.orderDesc("$createdAt"),
-      Query.select(["*", "orderDetails.*"]),
+      Query.select(["*", "orderDetails.*", "orderDetails.productID.*"]),
     ]);
 
     return response.documents;

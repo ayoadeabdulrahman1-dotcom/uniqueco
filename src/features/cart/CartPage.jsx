@@ -18,6 +18,7 @@ import { useCart } from "@/features/context/CartContext";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { getProducts } from "@/lib/actions";
+import { GetProfile } from "@/lib/auth";
 
 const formatPrice = (price) =>
   new Intl.NumberFormat("en-NG", {
@@ -103,6 +104,22 @@ export default function CartPage() {
       description: "All products have been removed from your cart.",
     });
   }
+  async function handleProceedToCheckout() {
+  try {
+    const user = await GetProfile();
+
+    if (!user) {
+      toast.info("Please sign in to continue to checkout.");
+      window.location.href = "/signin";
+      return;
+    }
+
+    window.location.href = "/checkout";
+  } catch (error) {
+    toast.error("Unable to verify your account. Please try again.");
+  }
+}
+
 
   return (
     <main className="min-h-screen bg-[#F5F7FB] text-[#0B1F3A]">
@@ -405,20 +422,13 @@ export default function CartPage() {
                 </div>
 
                 <Button
-                  asChild
-                  className="mt-6 h-12 w-full rounded-xl bg-[#155EEF] font-bold text-white hover:bg-[#104AC5]"
-                >
-            <Link
-            to="/checkout"
-            className="inline-flex !flex-row !flex-nowrap items-center justify-center gap-1.5   px-3 py-2 text-xs font-semibold text-white sm:text-sm"
-            >
-            <span className="inline-block whitespace-nowrap">Proceed to Checkout</span>
-            <ArrowRight
-                className="!block !h-4 !w-4 shrink-0"
-                aria-hidden="true"
-            />
-            </Link>
-                </Button>
+                   type="button"
+                   onClick={handleProceedToCheckout}
+                   className="mt-6 h-12 w-full rounded-xl bg-[#155EEF] font-bold text-white hover:bg-[#104AC5]"
+                 >
+                   <span>Proceed to Checkout</span>
+                   <ArrowRight className="ml-2 size-4" />
+                 </Button>
 
                 <div className="mt-5 flex items-center justify-center gap-2 text-xs text-slate-500">
                   <ShieldCheck className="size-4 text-emerald-600" />

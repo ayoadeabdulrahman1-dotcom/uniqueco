@@ -159,7 +159,6 @@ export default function OrdersPage() {
           >
             <Link to="/categories">
               Continue shopping
-              <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
         </div>
@@ -413,7 +412,6 @@ export default function OrdersPage() {
                             to={`/orders/${encodeURIComponent(String(orderId))}`}
                           >
                             Details
-                            <ArrowRight className="ml-2 h-4 w-4" />
                           </Link>
                         </Button>
                       </div>

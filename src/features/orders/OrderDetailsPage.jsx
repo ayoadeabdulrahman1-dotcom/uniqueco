@@ -366,10 +366,10 @@ useEffect(() => {
                       className="flex gap-3 py-4 first:pt-0 last:pb-0 sm:gap-4"
                     >
                       <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-slate-100 sm:h-20 sm:w-20">
-                        {item.image ? (
+                        {item.productID?.thumbnail ? (
                           <img
-                            src={item.image}
-                            alt={item.productName || item.name || item.title || "Product"}
+                            src={item.productID.thumbnail}
+                            alt={item.productName || "Product"}
                             className="h-full w-full object-cover"
                           />
                         ) : (
@@ -550,16 +550,16 @@ useEffect(() => {
               </div>
 
               {canCancel && (
-  <Button
-    type="button"
-    variant="outline"
-    onClick={handleCancelOrder}
-    className="mt-6 w-full border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
-  >
-    <XCircle className="mr-2 h-4 w-4" />
-    Cancel Order
-  </Button>
-)}
+                 <Button
+                   type="button"
+                   variant="outline"
+                   onClick={handleCancelOrder}
+                   className="mt-6 w-full border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+                 >
+                   <XCircle className="mr-2 h-4 w-4" />
+                   Cancel Order
+                 </Button>
+               )}
 
               <Button
                 asChild

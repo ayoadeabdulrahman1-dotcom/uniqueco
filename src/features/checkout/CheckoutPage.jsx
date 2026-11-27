@@ -162,6 +162,12 @@ useEffect(() => {
     }
   }, [isAuthenticated, user, loading])
 
+  // Prevent checkout from rendering before authentication is confirmed
+   if (loading || (!isAuthenticated && !user)) {
+     return null;
+   }
+
+
 const shippingFee = Number(settings.shippingFee) || 0;
 
 const deliveryFee = subtotal > 0
