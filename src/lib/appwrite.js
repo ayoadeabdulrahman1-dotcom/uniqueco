@@ -34,6 +34,7 @@ const paystackVerificationFunctionId = import.meta.env
 
 const contactTblId = import.meta.env.VITE_APPWRITE_CONTACT_ID;
 const cartTblId = import.meta.env.VITE_APPWRITE_CART_ID;
+const wishlistTblId = import.meta.env.VITE_APPWRITE_WISHLIST_ID;
 export {
   client,
   account,
@@ -56,4 +57,5 @@ export {
   newsletterFunctionId,
   contactTblId,
   cartTblId,
+  wishlistTblId,
 };

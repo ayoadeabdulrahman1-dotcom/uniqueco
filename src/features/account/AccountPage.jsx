@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { getCustomerOrders } from "@/lib/actions";
 import {
   UserRound,
@@ -35,7 +35,7 @@ import { useCart } from "@/features/context/CartContext";
 import useWishlistStore from "@/stores/wishlistStore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { GetProfile, UpdateProfile, IsAdmin } from "@/lib/auth";
+import {  UpdateProfile } from "@/lib/auth";
 import useAuth from "@/stores/authStore";
 
 const PROFILE_KEY = "uniqueco-profile";
@@ -219,8 +219,7 @@ export default function AccountPage() {
   const {isAuthenticated, fetchCurrentUser, user, loading, logout, error} = useAuth();
   const [isLogout, setIsLogout] = useState(false);
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const googleMode = searchParams.get("mode") === "google";
+  
 
   const [profile, setProfile] = useState(() =>
     readLocalStorage(PROFILE_KEY, {
@@ -295,65 +294,12 @@ const [ordersError, setOrdersError] = useState("");
 }, [user?.$id, isAuthenticated, loading]);
 
 
-  // Handle Google login callback
-  useEffect(() => {
-    if (!googleMode) return;
-
-    let active = true;
-
-    async function completeGoogleLogin() {
-      try {
-        await fetchCurrentUser();
-
-        const currentUser = await GetProfile();
-
-        if (!currentUser?.$id) {
-          throw new Error("Unable to retrieve Google user profile.");
-        }
-
-        // Create or update the UNIQUECO customer profile.
-        await UpdateProfile(currentUser.$id, {
-          fullname:
-            currentUser.name ||
-            currentUser.fullname ||
-            currentUser.email?.split("@")[0] ||
-            "UNIQUECO Customer",
-          email: currentUser.email || "",
-          mobile: currentUser.mobile || currentUser.phone || "",
-          address: currentUser.address || "",
-        });
-
-        await fetchCurrentUser();
-
-        // Check whether the Google account is an admin.
-        const isAdmin = await IsAdmin();
-
-        if (!active) return;
-
-        navigate(isAdmin ? "/admin" : "/account", {
-          replace: true,
-        });
-      } catch (error) {
-        console.error("Google login failed:", error);
-
-        if (active) {
-          toast.error("Google sign-in failed. Please try again.");
-          navigate("/signin", { replace: true });
-        }
-      }
-    }
-
-    completeGoogleLogin();
-
-    return () => {
-      active = false;
-    };
-  }, [googleMode, fetchCurrentUser, navigate]);
+  
 
 
   // Handle normal account authentication and profile loading
   useEffect(() => {
-    if (googleMode || loading) return;
+    if (loading) return;
 
     if (!isAuthenticated) {
       if (!isLogout) {
@@ -376,7 +322,6 @@ const [ordersError, setOrdersError] = useState("");
     isAuthenticated,
     loading,
     isLogout,
-    googleMode,
     user,
     navigate,
   ]);
@@ -449,15 +394,7 @@ const [ordersError, setOrdersError] = useState("");
   "UNIQUECO Customer Support"
 )}`;
 
-  if (googleMode) { 
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F5F7FB]">
-      <p className="text-sm font-medium text-[#155EEF]">
-        Verifying your account...
-      </p>
-    </div>
-  );
-}
+  
   return (
     <main className="min-h-screen bg-[#F5F7FB] pb-8">
       <div className="mx-auto w-full max-w-4xl px-4 py-5 sm:px-6 sm:py-8">

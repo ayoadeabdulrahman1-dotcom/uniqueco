@@ -18,6 +18,7 @@ import {
   newsletterFunctionId,
   storage,
   cartTblId,
+  wishlistTblId,
 } from "./appwrite";
 // Generate a slug from a product name
 function createSlug(value) {
@@ -1132,6 +1133,41 @@ export async function saveRemoteCart(userId, items) {
         cartTblId,
         userId,
         { cartJson },
+        [
+          Permission.read(Role.user(userId)),
+          Permission.update(Role.user(userId)),
+          Permission.delete(Role.user(userId)),
+        ],
+      );
+    }
+    throw error;
+  }
+}
+
+export async function getRemoteWishlist(userId) {
+  try {
+    const doc = await databases.getDocument(databaseId, wishlistTblId, userId);
+    return JSON.parse(doc.wishlistJson || "[]");
+  } catch (error) {
+    if (error.code === 404) return [];
+    throw error;
+  }
+}
+
+export async function saveRemoteWishlist(userId, items) {
+  const wishlistJson = JSON.stringify(items);
+
+  try {
+    return await databases.updateDocument(databaseId, wishlistTblId, userId, {
+      wishlistJson,
+    });
+  } catch (error) {
+    if (error.code === 404) {
+      return await databases.createDocument(
+        databaseId,
+        wishlistTblId,
+        userId,
+        { wishlistJson },
         [
           Permission.read(Role.user(userId)),
           Permission.update(Role.user(userId)),

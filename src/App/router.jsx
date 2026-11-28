@@ -23,7 +23,6 @@ import ShippingPage from "@/features/info/ShippingPage";
 import ReturnsPage from "@/features/info/ReturnsPage";
 import PrivacyPolicyPage from "@/features/info/PrivacyPolicyPage";
 import TermsPage from "@/features/info/TermsPage";
-import AuthSuccessPage from "@/features/auth/AuthSuccessPage";
 import AuthFailurePage from "@/features/auth/AuthFailurePage";
 import ResetPasswordPage from "@/features/auth/ResetPasswordPage";
 
@@ -76,11 +75,6 @@ const router = createBrowserRouter([
     ],
   },
 
-
-  {
-  path: "/auth/success",
-  Component: AuthSuccessPage,
-},
 {
     path: "/auth/callback",
     Component: AuthCallbackPage,

@@ -34,6 +34,8 @@ const useWishlistStore = create(
       isInWishlist: (productId) =>
         get().wishlistItems.some((item) => item.id === productId),
 
+      // Replace the whole list (used when syncing with Appwrite)
+      setWishlistItems: (items) => set({ wishlistItems: items }),
       // Clear the wishlist
       clearWishlist: () => set({ wishlistItems: [] }),
     }),
