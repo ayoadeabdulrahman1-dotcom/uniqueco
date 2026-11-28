@@ -71,26 +71,18 @@ async function handleGoogleSignIn() {
   setLoading(true);
 
   try {
-    // Clear any existing session so Google can't attach to the logged-in user
     try {
       await account.deleteSession("current");
-    } catch (e) {
-      // No active session, that's fine
-    }
+    } catch (e) {}
 
-    account.createOAuth2Session({
+    account.createOAuth2Token({
       provider: OAuthProvider.Google,
-      success: `${window.location.origin}/account?mode=google`,
+      success: `${window.location.origin}/auth/callback`,
       failure: `${window.location.origin}/auth/failure`,
     });
   } catch (err) {
     console.error("Google sign-in error:", err);
-
-    setError(
-      err?.message ||
-        "Google sign-in could not be started. Please try again."
-    );
-
+    setError(err?.message || "Google sign-in could not be started.");
     setLoading(false);
   }
 }

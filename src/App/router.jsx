@@ -41,6 +41,7 @@ import AdminTransactionsPage from "@/features/admin/AdminTransactionsPage";
 import AdminNewsletterPage from "@/features/admin/AdminNewsletterPage";
 import AdminRoute from "@/components/shared/AdminRoute";
 import AdminContactPage from "@/features/admin/AdminContactPage";
+import AuthCallbackPage from "@/features/auth/AuthCallbackPage";
 
 const router = createBrowserRouter([
   {
@@ -80,6 +81,10 @@ const router = createBrowserRouter([
   path: "/auth/success",
   Component: AuthSuccessPage,
 },
+{
+    path: "/auth/callback",
+    Component: AuthCallbackPage,
+  },
 {
   path: "/auth/failure",
   Component: AuthFailurePage,

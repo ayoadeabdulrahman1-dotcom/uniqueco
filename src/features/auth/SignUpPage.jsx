@@ -85,9 +85,16 @@ async function handleGoogleSignUp() {
   setLoading(true);
 
   try {
-     await account.createOAuth2Session({
+    // Clear any existing session so Google can't attach to the logged-in user
+    try {
+      await account.deleteSession("current");
+    } catch (e) {
+      // No active session, that's fine
+    }
+
+    account.createOAuth2Token({
       provider: OAuthProvider.Google,
-      success: `${window.location.origin}/account?mode=google`,
+      success: `${window.location.origin}/auth/callback`,
       failure: `${window.location.origin}/auth/failure`,
     });
   } catch (err) {
