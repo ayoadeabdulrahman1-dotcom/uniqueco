@@ -85,6 +85,7 @@ async function handleGoogleSignUp() {
   setLoading(true);
 
   try {
+    sessionStorage.setItem("google-auth-mode", "signup");
     // Clear any existing session so Google can't attach to the logged-in user
     try {
       await account.deleteSession("current");

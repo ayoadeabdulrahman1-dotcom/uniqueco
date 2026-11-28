@@ -71,6 +71,7 @@ async function handleGoogleSignIn() {
   setLoading(true);
 
   try {
+    sessionStorage.setItem("google-auth-mode", "signin");
     try {
       await account.deleteSession("current");
     } catch (e) {}

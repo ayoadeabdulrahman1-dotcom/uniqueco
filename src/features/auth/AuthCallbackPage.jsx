@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
+import { toast } from "sonner";
 import {
   account,
   databases,
@@ -26,6 +27,13 @@ export default function AuthCallbackPage() {
 
         if (!userId || !secret) throw new Error("Missing login details.");
 
+        // Which button started this? Default to the stricter "signin".
+        let mode = "signin";
+        try {
+          mode = sessionStorage.getItem("google-auth-mode") || "signin";
+          sessionStorage.removeItem("google-auth-mode");
+        } catch {}
+
         // Clear any stale session before creating the new one
         try {
           await account.deleteSession("current");
@@ -37,32 +45,41 @@ export default function AuthCallbackPage() {
 
         await account.createSession({ userId, secret });
 
-        // Create the customer profile the first time someone signs in with Google
-        try {
-          const acc = await account.get();
+        const acc = await account.get();
 
-          try {
-            await databases.getDocument(databaseId, profileTblId, acc.$id);
-          } catch (profileError) {
-            if (profileError.code === 404) {
-              await databases.createDocument(
-                databaseId,
-                profileTblId,
-                acc.$id,
-                {
-                  fullname: acc.name || acc.email.split("@")[0],
-                  email: acc.email,
-                  mobile: "234",
-                  role: "customer",
-                },
-              );
-            } else {
-              console.error("Profile check failed:", profileError);
-            }
-          }
+        // Does this person already have a UNIQUECO profile?
+        let hasProfile = true;
+        try {
+          await databases.getDocument(databaseId, profileTblId, acc.$id);
         } catch (profileError) {
-          // A profile problem should never block the login itself
-          console.error("Unable to create profile:", profileError);
+          if (profileError.code === 404) {
+            hasProfile = false;
+          } else {
+            throw profileError;
+          }
+        }
+
+        if (!hasProfile) {
+          if (mode === "signin") {
+            // No account yet: log out and send them to sign up
+            try {
+              await account.deleteSession("current");
+            } catch (e) {}
+
+            toast.error(
+              "No account found for this Google email. Please sign up first.",
+            );
+            navigate("/signup", { replace: true });
+            return;
+          }
+
+          // Sign up: create the customer profile
+          await databases.createDocument(databaseId, profileTblId, acc.$id, {
+            fullname: acc.name || acc.email.split("@")[0],
+            email: acc.email,
+            mobile: "234",
+            role: "customer",
+          });
         }
 
         await fetchCurrentUser();
