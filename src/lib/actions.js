@@ -1,4 +1,4 @@
-import { ID, Query } from "appwrite";
+import { ID, Query, Permission, Role } from "appwrite";
 
 import {
   client,
@@ -17,6 +17,7 @@ import {
   contactTblId,
   newsletterFunctionId,
   storage,
+  cartTblId,
 } from "./appwrite";
 // Generate a slug from a product name
 function createSlug(value) {
@@ -1103,4 +1104,41 @@ export async function updateContactMessageStatus(contactId, status) {
   }
 
   return response;
+}
+
+// Get a logged-in user's saved cart
+export async function getRemoteCart(userId) {
+  try {
+    const doc = await databases.getDocument(databaseId, cartTblId, userId);
+    return JSON.parse(doc.cartJson || "[]");
+  } catch (error) {
+    if (error.code === 404) return [];
+    throw error;
+  }
+}
+
+// Save a logged-in user's cart (only that user can read or change it)
+export async function saveRemoteCart(userId, items) {
+  const cartJson = JSON.stringify(items);
+
+  try {
+    return await databases.updateDocument(databaseId, cartTblId, userId, {
+      cartJson,
+    });
+  } catch (error) {
+    if (error.code === 404) {
+      return await databases.createDocument(
+        databaseId,
+        cartTblId,
+        userId,
+        { cartJson },
+        [
+          Permission.read(Role.user(userId)),
+          Permission.update(Role.user(userId)),
+          Permission.delete(Role.user(userId)),
+        ],
+      );
+    }
+    throw error;
+  }
 }
