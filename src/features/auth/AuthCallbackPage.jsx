@@ -21,6 +21,15 @@ export default function AuthCallback() {
 
         if (!userId || !secret) throw new Error("Missing login details.");
 
+        // Clear any stale session before creating the new one
+          try {
+            await account.deleteSession("current");
+          } catch (e) {}
+
+          try {          
+          localStorage.removeItem("cookieFallback");
+          } catch (e) {}
+
         await account.createSession({ userId, secret });
         await fetchCurrentUser();
 
