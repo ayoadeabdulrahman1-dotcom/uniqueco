@@ -183,15 +183,13 @@ export default function CartPage() {
               discover something you love.
             </p>
 
-            <Button
-              asChild
-              className="mt-7 h-12 rounded-xl bg-[#155EEF] px-6 font-bold text-white hover:bg-[#104AC5]"
-            >
-              <Link to="/">
-                <ShoppingCart  className="!block !h-4 !w-4 shrink-0" aria-hidden="true" />
-                <span className="inline-block whitespace-nowrap">Start shopping</span>
-              </Link>
-            </Button>
+           <Link
+             to="/"
+             className="mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#155EEF] px-6 font-bold text-white transition hover:bg-[#104AC5]"
+           >
+             <ShoppingCart className="size-4 shrink-0" aria-hidden="true" />
+             <span>Start shopping</span>
+           </Link>
           </section>
         ) : (
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8">
